@@ -1,0 +1,2 @@
+import {Router} from 'express';import {getSquads,saveSquad} from '../controllers/squadController.js';import {getTeams,getPlayers} from '../services/masterData.js';
+const r=Router();r.get('/teams',async(req,res,next)=>{try{res.json({teams:await getTeams()})}catch(e){next(e)}});r.get('/players',async(req,res,next)=>{try{res.json({players:await getPlayers()})}catch(e){next(e)}});r.get('/squad',getSquads);r.post('/squad',saveSquad);export default r;
